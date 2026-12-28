@@ -1,4 +1,4 @@
-Supabase CLI One-Click Kit
+Supabase CLI One-Click Kit (macOS)
 Copyright 2026 SoDam AI Studio
 
 Licensed under the Apache License, Version 2.0 (the "License").
@@ -9,61 +9,56 @@ or at: http://www.apache.org/licenses/LICENSE-2.0
 TRADEMARK / AFFILIATION NOTICE
 ------------------------------------------------------------------------
 This kit is an UNOFFICIAL helper for installing and using the Supabase CLI
-on Windows. It is NOT affiliated with, sponsored by, or endorsed by
-Supabase, Inc. or Docker, Inc.
+on macOS. It is NOT affiliated with, sponsored by, or endorsed by
+Supabase, Inc., Docker, Inc., Apple Inc., the Homebrew project or the
+Python Software Foundation.
 
 "Supabase" is a trademark of Supabase, Inc.
 "Docker" is a trademark of Docker, Inc.
+"Apple", "Mac" and "macOS" are trademarks of Apple Inc.
+"Python" is a trademark of the Python Software Foundation.
 
 ------------------------------------------------------------------------
 THIRD-PARTY TOOLS (licenses & commercial-use terms)
 ------------------------------------------------------------------------
-This kit does NOT redistribute the tools below. It only helps you download
-and install them from their official sources onto your own machine. Each tool
+This kit does NOT redistribute the tools below. You install them yourself
+from their official sources; the kit only calls them on your Mac. Each tool
 is governed by its own license and terms. Always confirm the current terms at
-the official source before commercial use.
+the official source before commercial use. (Checked on 2026-12-28.)
 
 - Supabase CLI
-  (c) Supabase, Inc.
-  License: MIT (permissive; commercial use permitted)
+  (c) Supabase, Inc. and contributors
+  License: MIT
   https://github.com/supabase/cli
 
-- Scoop (Windows package manager)
-  License: Unlicense / MIT (permissive)
-  https://github.com/ScoopInstaller/Scoop
+- Homebrew (used to install, update and remove the Supabase CLI)
+  (c) Homebrew contributors
+  License: BSD 2-Clause
+  https://brew.sh
 
-- Git
-  License: GNU General Public License v2 (GPL-2.0)
-  https://git-scm.com
+- Python 3.9 or later (runs this kit; only the standard library is used)
+  License: Python Software Foundation License
+  https://docs.python.org/3/license.html
 
-- Docker Desktop (OPTIONAL - only needed for local development)
+- Docker Desktop (OPTIONAL - needed only for the Docker-based buttons)
   License: Docker Subscription Service Agreement (NOT open source)
-  Free for: personal use, education, non-commercial open source, OR a small
-  business that has BOTH fewer than 250 employees AND less than US $10,000,000
-  in annual revenue. Organizations exceeding EITHER threshold (250+ employees
-  OR $10M+ annual revenue), and government entities, require a PAID
-  subscription.
-  Terms: https://docs.docker.com/subscription/desktop-license/
-  https://www.docker.com
-
-- Node.js (OPTIONAL - only for the manual "npx supabase" fallback)
-  License: MIT-style, with separate licenses for bundled components
-  https://github.com/nodejs/node/blob/main/LICENSE
-
-- Microsoft Edge / Google Chrome (used only if already installed, to show the
-  dashboard window; not installed or redistributed by this kit)
-  Each is governed by its vendor's own terms of use.
+  Free for small businesses (fewer than 250 employees AND less than
+  US $10,000,000 in annual revenue), personal use, education and
+  non-commercial open source. Larger organizations and government
+  entities require a PAID subscription.
+  https://docs.docker.com/subscription/desktop-license/
 
 ------------------------------------------------------------------------
 COMMERCIAL USE SUMMARY
 ------------------------------------------------------------------------
-- This kit (Apache-2.0), Supabase CLI (MIT), Scoop (Unlicense/MIT), and Git
-  (GPL-2.0) may be used commercially as tools.
-- Docker Desktop is OPTIONAL. It has conditions that depend on the size and
-  type of your organization (see above). If you only use a remote/cloud
-  Supabase project, Docker is not required and its terms do not apply to you.
+- This kit (Apache-2.0) may be used commercially. Supabase CLI (MIT),
+  Homebrew (BSD 2-Clause) and Python (PSF License) also permit commercial use.
+- Docker Desktop has conditions that depend on the size and type of your
+  organization (see above). The kit uses it for local development and for
+  some database buttons, including schema pull and export from a cloud
+  project.
 - Your use of the Supabase service itself is subject to Supabase's terms and
-  pricing (including free-tier limits).
+  pricing, including free-plan limits.
 
 ------------------------------------------------------------------------
 DISCLAIMER
