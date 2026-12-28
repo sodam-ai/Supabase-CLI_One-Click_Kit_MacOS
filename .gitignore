@@ -1,5 +1,6 @@
 # 도구가 만든 캐시와 기록
 .remember/
+.omc/
 .ruff_cache/
 __pycache__/
 *.pyc
