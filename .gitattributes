@@ -1,0 +1,4 @@
+# Mac에서 실행하는 파일은 LF 줄바꿈이어야 합니다
+* text=auto eol=lf
+*.command text eol=lf
+*.png binary

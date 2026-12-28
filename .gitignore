@@ -1,0 +1,20 @@
+# 도구가 만든 캐시와 기록
+.remember/
+.omc/
+.ruff_cache/
+__pycache__/
+*.pyc
+
+# 비밀값과 개인 설정 (저장소에 올리지 않음)
+.env
+.env.*
+*.pem
+*.key
+CHECKPOINT.md
+
+# 내보낸 데이터
+export-*.sql
+export-*.ts
+
+# macOS
+.DS_Store
