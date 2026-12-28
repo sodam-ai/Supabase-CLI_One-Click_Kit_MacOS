@@ -122,12 +122,12 @@ Windows를 쓴다면 [Windows판 키트](https://github.com/sodam-ai/Supabase-CL
 
 ## 다운로드 방법
 
-**방법 1. ZIP으로 받기 (처음이라면 이 방법)**
+**방법 1. 최신 릴리스 받기 (처음이라면 이 방법)**
 
-1. https://github.com/sodam-ai/Supabase-CLI_One-Click_Kit_MacOS 를 엽니다.
-2. 초록색 **Code** 버튼 → **Download ZIP**을 누릅니다.
-3. `다운로드` 폴더의 ZIP을 더블클릭해 풉니다.
-4. `Supabase-CLI_One-Click_Kit_MacOS-main` 폴더가 생기면 정상입니다. 폴더 **통째로** 보관하세요. 파일 하나만 옮기면 열리지 않습니다.
+1. https://github.com/sodam-ai/Supabase-CLI_One-Click_Kit_MacOS/releases/latest 를 엽니다.
+2. 아래쪽 **Assets**에서 `Supabase-CLI_One-Click_Kit_MacOS.zip`을 누릅니다.
+3. `다운로드` 폴더의 ZIP을 더블클릭해 풉니다. (Safari는 받으면서 자동으로 풀 수 있습니다.)
+4. `Supabase-CLI_One-Click_Kit_MacOS` 폴더가 생기면 정상입니다. 폴더 **통째로** 보관하세요. 파일 하나만 옮기면 열리지 않습니다.
 
 **방법 2. Git으로 받기**
 
@@ -187,7 +187,7 @@ supabase --version
 | 터미널에서 직접 | 아래 명령 | 더블클릭이 막힐 때 |
 
 ```bash
-cd ~/Downloads/Supabase-CLI_One-Click_Kit_MacOS-main
+cd ~/Downloads/Supabase-CLI_One-Click_Kit_MacOS
 zsh 시작.command              # 브라우저 화면
 zsh 시작.command --terminal   # 번호 메뉴
 ```
@@ -615,12 +615,13 @@ sequenceDiagram
 ## 업데이트 내용
 
 <details>
-<summary><b>2026-12-28 · 첫 GitHub 게시</b></summary>
+<summary><b>v1.0.0 · 2026-12-28 · 첫 릴리스</b></summary>
 
 - macOS용 키트 원본 추가 (버튼 59개, 실행 파일에 실행 권한 설정)
 - 40번 "키 관리 도움말" 버튼이 항상 실패하던 문제 수정
 - `NOTICE`, `사용안내.txt`, `명령목록.txt`를 실제 구성에 맞게 정정
 - 한국어·영어 README와 화면 그림 추가
+- GitHub Releases에 내려받기용 ZIP 추가
 - 문서 검수 반영: "새 앱 준비" 주의사항 추가, 확인값·문제 해결·배포 순서 설명 정정, `사용안내.txt` 정정
 
 </details>

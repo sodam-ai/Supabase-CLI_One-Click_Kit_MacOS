@@ -124,12 +124,12 @@ The Korean group name shown on screen is in the first column.
 
 ## Download
 
-**Method 1. ZIP (use this if you are new)**
+**Method 1. Latest release (use this if you are new)**
 
-1. Open https://github.com/sodam-ai/Supabase-CLI_One-Click_Kit_MacOS
-2. Click the green **Code** button, then **Download ZIP**.
-3. Double-click the ZIP in your `Downloads` folder.
-4. A folder named `Supabase-CLI_One-Click_Kit_MacOS-main` means it worked. Keep the **whole** folder. A single file moved out of it will not work.
+1. Open https://github.com/sodam-ai/Supabase-CLI_One-Click_Kit_MacOS/releases/latest
+2. Under **Assets** at the bottom, click `Supabase-CLI_One-Click_Kit_MacOS.zip`.
+3. Double-click the ZIP in your `Downloads` folder. (Safari may unzip it while downloading.)
+4. A folder named `Supabase-CLI_One-Click_Kit_MacOS` means it worked. Keep the **whole** folder. A single file moved out of it will not work.
 
 **Method 2. Git**
 
@@ -189,7 +189,7 @@ supabase --version
 | Directly from Terminal | Commands below | When double-click is blocked |
 
 ```bash
-cd ~/Downloads/Supabase-CLI_One-Click_Kit_MacOS-main
+cd ~/Downloads/Supabase-CLI_One-Click_Kit_MacOS
 zsh 시작.command              # browser screen
 zsh 시작.command --terminal   # number menu
 ```
@@ -619,12 +619,13 @@ That is normal. Press `Control + C` in Terminal.
 ## Update history
 
 <details>
-<summary><b>2026-12-28 · First publication on GitHub</b></summary>
+<summary><b>v1.0.0 · 2026-12-28 · First release</b></summary>
 
 - Added the original macOS kit (59 buttons, execute permission set on the launchers)
 - Fixed button 40 "키 관리 도움말" (key help), which always failed
 - Corrected `NOTICE`, `사용안내.txt` and `명령목록.txt` to match the actual contents
 - Added the Korean and English README and screen pictures
+- Added a download ZIP on GitHub Releases
 - Applied a documentation review: added the cautions for "새 앱 준비" (prepare new app), corrected the check value, troubleshooting and deployment order descriptions, and corrected `사용안내.txt`
 
 </details>
