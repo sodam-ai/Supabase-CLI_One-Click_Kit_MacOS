@@ -472,7 +472,7 @@ def task(index):
         return sensitive(args,cwd)
     if CLI=='supabase':
         pair=tuple(args[1:3])
-        if pair==('projects','api-keys'):
+        if pair==('projects','api-keys') and args[3]!='--help':
             if not re.fullmatch('[a-z0-9]{8,40}',args[3]):raise ValueError('프로젝트 ID를 확인하세요.')
             return sensitive(args[:3]+['--remote='+args[3]],cwd)
         if args[1]=='local-reveal':

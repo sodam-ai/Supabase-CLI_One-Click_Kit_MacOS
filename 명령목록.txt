@@ -1,6 +1,6 @@
 번호 / 분류 / 버튼 / 동작  ·  ~는 선택한 폴더, ?는 입력값, SAVE는 새 파일입니다.
-doctor는 경로 확인, folder는 폴더 선택, versions는 설치 버전 확인, docker는 Docker 열기와 대기입니다.
-brew의 @로 시작하는 이름은 앱 패키지입니다. *는 직접 고른 목록입니다. npm은 전용 경로에 Vercel을 설치하거나 제거합니다.
+doctor는 경로 확인, folder는 폴더 선택, docker는 Docker 열기와 대기입니다.
+온라인 프로젝트가 대상인 작업에는 키트가 연결된 프로젝트의 --remote=프로젝트ID를 붙여 실행합니다.
 01 / 시작 / 설치 경로 점검 / doctor
 02 / 시작 / 실습 폴더 선택 / folder
 03 / 설치와 계정 / 설치 / brew install supabase/tap/supabase
@@ -40,7 +40,7 @@ brew의 @로 시작하는 이름은 앱 패키지입니다. *는 직접 고른 �
 37 / 인증과 도메인 / SSO 목록 / ~ supabase sso list
 38 / 인증과 도메인 / SSO 상세 / ~ supabase sso info
 39 / 인증과 도메인 / 도메인 정보 / ~ supabase domains get
-40 / 인증과 도메인 / 키 관리 도움말 / supabase projects api-keys --remote=프로젝트ID
+40 / 인증과 도메인 / 키 관리 도움말 / supabase projects api-keys --help
 41 / 인증과 도메인 / 명령 도움말 / supabase --help
 42 / 원격 변경 / DB 반영 전 미리보기 후 적용 / ~ supabase db push
 43 / 원격 변경 / 함수 하나 배포 / ~ supabase functions deploy ?함수명
