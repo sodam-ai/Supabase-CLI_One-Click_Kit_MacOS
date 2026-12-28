@@ -59,7 +59,7 @@ The Korean group name shown on screen is in the first column.
 |---|---|---|
 | 시작 (Start) | 2 | Check what is installed, choose a practice folder |
 | 설치와 계정 (Install and account) | 7 | Install, update and version of the CLI, log in and out, list projects and organizations |
-| 프로젝트 (Project) | 4 | Initialize a folder, link an online project, prepare a new app, service versions |
+| 프로젝트 (Project) | 4 | Initialize a folder, link an online project, prepare a new app (creates a new online project), service versions |
 | 로컬 실습 (Local practice) | 7 | Prepare Docker, start and stop Supabase on your computer, compare and check the database |
 | 데이터베이스 (Database) | 10 | Pull and save the structure, save data, migrations, generate types, report |
 | 함수와 저장소 (Functions and storage) | 6 | Create, run and list Edge Functions, list secrets, list and download files |
@@ -237,6 +237,14 @@ zsh 시작.command
 
 Buttons cannot be clicked until the task ends. "이번 창의 최근 작업" (recent tasks) under the status box keeps the last 10.
 
+### Before you click button 12 "새 앱 준비" (prepare new app)
+
+> ⚠️ **Do not click it casually.** It only asks for `진행`, but the `supabase bootstrap` command it runs downloads sample files into the practice folder, **creates a new online project** in your account, pushes the sample database structure to it, and saves a **`.env` file containing the service key and database connection details** in the folder.
+
+- Use it only in an empty practice folder and never share the `.env` file.
+- The new project may count against the free plan project limit or cost money.
+- This button has not been tested for real. If no question appears and it seems stuck, stop with `Control + C` and run `supabase bootstrap` in Terminal yourself.
+
 ### Confirmation words
 
 | Word | Meaning | When |
@@ -293,7 +301,7 @@ Cleanup does not make a backup. You can restore until you empty the Trash. The k
 | 9 | 조직 목록 (list organizations) | `supabase orgs list` | |
 | 10 | 폴더 초기화 (initialize folder) | `supabase init` | Folder |
 | 11 | 프로젝트 연결 (link project) | `supabase link --project-ref <value>` | Folder |
-| 12 | 새 앱 준비 (prepare new app) | `supabase bootstrap` | Folder |
+| 12 | 새 앱 준비 (prepare new app) ⚠️ | `supabase bootstrap` | Folder |
 | 13 | 서비스 버전 (service versions) | `supabase services` | Folder |
 | 14 | Docker 열고 대기 (open Docker and wait) | Checks Docker, opens the app if needed (up to 3 minutes) | Docker |
 | 15 | 로컬 시작 (start local) | `supabase start` | Folder, Docker |
@@ -344,6 +352,8 @@ Cleanup does not make a backup. You can restore until you empty the Trash. The k
 
 ⚠️ changes remote data / 🗑️ deletes / 🔒 sensitive
 
+Buttons 20, 26, 28 and 32 need local Supabase to be running. Run button 15 (start local) first.
+
 Buttons 3, 4 and 53 first check with `brew list` whether the CLI is installed. A CLI installed some other way than Homebrew shows up as not there for update and removal.
 
 ## Test build deploy
@@ -378,8 +388,8 @@ No output means everything is fine.
 
 | What | Order |
 |---|---|
-| Database structure | Button 24 creates a migration file → write it → button 26 tests locally → button 42 (check the preview, then type `확인`) |
-| Functions | Button 31 creates → button 32 tests locally → button 43 or 44 |
+| Database structure | Button 24 creates a migration file → write it → button 15 (start local) → button 26 tests locally → button 42 (check the preview, then type `확인`) |
+| Functions | Button 31 creates → button 15 (start local) → button 32 tests locally (end it with `Control + C`) → button 43 or 44 |
 | Secrets | Prepare a `.env` file → button 45 |
 
 The first time, always use a **practice project**. There is no undo.
@@ -436,7 +446,9 @@ flowchart TD
 | Recheck | It stops if the linked project changed in the meantime |
 | Run | The command runs |
 
-> The Mermaid diagrams are written to display as pictures on the GitHub website. Some editors and viewers show them as code. In that case read the table below each diagram.
+Button 12 (prepare new app) and button 56 (direct command) can also change online content, but they are not in the "remote change or delete" groups of this diagram. Button 12 asks for `진행` and button 56 for `직접 실행`.
+
+> The Mermaid diagrams were confirmed to display as pictures on the GitHub website (2026-12-28). Some editors and viewers show them as code. In that case view the page on GitHub or read the table below each diagram.
 
 ## Architecture
 
@@ -498,7 +510,7 @@ sequenceDiagram
     participant C as Supabase CLI
     participant S as Supabase servers
     U->>B: Click a button
-    B->>K: Send button number and one-time check value
+    B->>K: Send button number and check value
     K->>K: Check address, origin and check value
     K->>T: Ask for confirmation word
     U->>T: Type confirmation word
@@ -513,7 +525,7 @@ sequenceDiagram
 | Step | Explanation |
 |---|---|
 | 1 | The browser sends only the button number, never command text |
-| 2 | The server checks the address, the origin and a check value made fresh on every run |
+| 2 | The server checks the address, the origin and a check value. The value is made fresh each time the kit starts and used until it quits |
 | 3 | It runs only after the confirmation word arrives in Terminal |
 | 4 | Internet traffic is done by the CLI and Homebrew |
 | 5 | The browser shows a summary only. Detailed results such as lists are in Terminal |
@@ -528,7 +540,7 @@ sequenceDiagram
 **Remaining risks**
 
 - While the kit is running, **other programs or users on the same Mac** can reach that address. On a shared Mac, quit with `Control + C` when done.
-- Displayed keys stay in the Terminal scroll history. Turn off screen sharing and recording first.
+- Displayed keys stay in the Terminal scroll history. **Button 15 (start local)** can also print keys in Terminal. Turn off screen sharing and recording first.
 - A **direct command** runs as typed, without the automatic target checks.
 - Homebrew and the Supabase CLI may send usage statistics under their own policies.
 
@@ -539,6 +551,7 @@ sequenceDiagram
 | Light / dark choice | Browser storage |
 | Login information | Managed by the Supabase CLI (Mac Keychain or `~/.supabase`) |
 | Project link | `supabase/.temp/project-ref` in the practice folder |
+| Files made by button 12 | Sample files and `.env` (service key, database connection details) in the practice folder |
 | Exported files | `export-*` in the practice folder |
 
 ## Operating cautions
@@ -566,13 +579,13 @@ Korean messages are shown as they appear on screen.
 | "먼저 실습 폴더를 선택하세요" | No folder chosen | Button 2 |
 | "홈 안에 별도로 만든 실습 폴더를…" | Folder not allowed | [Practice folder rules](#settings) |
 | "연결된 프로젝트 ID를 확인할 수 없습니다" | Not linked | Button 11 |
-| "이미 초기화한 폴더" | `supabase init` run again | Do not overwrite, go to button 11 |
+| Initialize folder fails and Terminal says in English that the config file already exists | `supabase init` run again | Do not overwrite, go to button 11 |
 | "로컬 Docker 컨텍스트를 확인하세요" | A tool other than Docker Desktop | `docker context use desktop-linux` |
 | "지정된 Docker 환경이 있습니다" | Environment variable set | `unset DOCKER_HOST DOCKER_CONTEXT` and run again |
 | Docker not ready within 3 minutes | Slow start | Start Docker Desktop yourself and try again |
 | Database password authentication failed | Wrong database password | Check it in the Supabase dashboard |
-| It failed but no detail is shown | Some lookup commands show a summary only | Run the same command in Terminal (for example `supabase projects list`) |
-| Buttons cannot be clicked | Another task is running | Answer the question in Terminal |
+| It failed but no detail is shown | Lookups, type saving, new app, file download and upload, and domain create and activate show a summary only | Run the same command in Terminal (for example `supabase projects list`) |
+| Buttons cannot be clicked | Another task is running | Answer the question in Terminal. Stop long-running tasks such as button 32 (run functions locally) with `Control + C` in Terminal. The kit stays open and shows a message starting with `중단` (stopped) |
 | "연결을 확인할 수 없습니다" | The kit has quit | Run `시작.command` again |
 
 You can also search by English error words under **오류별 원인과 해결 방법** (causes and fixes by error) at the bottom of the screen. That list also contains entries for other tools (such as Vercel), so skip the ones that do not apply. Raw error text can contain keys, so do not share it whole.
@@ -612,6 +625,7 @@ That is normal. Press `Control + C` in Terminal.
 - Fixed button 40 "키 관리 도움말" (key help), which always failed
 - Corrected `NOTICE`, `사용안내.txt` and `명령목록.txt` to match the actual contents
 - Added the Korean and English README and screen pictures
+- Applied a documentation review: added the cautions for "새 앱 준비" (prepare new app), corrected the check value, troubleshooting and deployment order descriptions, and corrected `사용안내.txt`
 
 </details>
 
@@ -660,4 +674,5 @@ Supabase-CLI_One-Click_Kit_MacOS/
 
 - "Supabase", "Docker", "Apple", "Mac", "macOS" and "Python" are trademarks of their owners.
 - The kit collects no personal information. If you put personal information into practice data, you are responsible for following the laws that apply (in Korea, the Personal Information Protection Act).
+- **Needs checking:** whether a kit with 'Supabase' in its name may be sold as a paid product has not been verified. Check Supabase's trademark terms before selling it.
 - This description is not legal advice. Get professional review before important commercial distribution.
