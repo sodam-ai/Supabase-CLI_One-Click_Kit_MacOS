@@ -352,7 +352,7 @@ Cleanup does not make a backup. You can restore until you empty the Trash. The k
 
 ⚠️ changes remote data / 🗑️ deletes / 🔒 sensitive
 
-Buttons 20, 26, 28 and 32 need local Supabase to be running. Run button 15 (start local) first.
+Buttons 18, 19, 20, 26, 28, 32 and 49 need local Supabase to be running. Run button 15 (start local) first.
 
 Buttons 3, 4 and 53 first check with `brew list` whether the CLI is installed. A CLI installed some other way than Homebrew shows up as not there for update and removal.
 
@@ -584,7 +584,7 @@ Korean messages are shown as they appear on screen.
 | "지정된 Docker 환경이 있습니다" | Environment variable set | `unset DOCKER_HOST DOCKER_CONTEXT` and run again |
 | Docker not ready within 3 minutes | Slow start | Start Docker Desktop yourself and try again |
 | Database password authentication failed | Wrong database password | Check it in the Supabase dashboard |
-| It failed but no detail is shown | Lookups, type saving, new app, file download and upload, and domain create and activate show a summary only | Run the same command in Terminal (for example `supabase projects list`) |
+| It failed but no detail is shown | Version, project and organization lists, service versions, type saving, DB report, storage list, download and upload, SSO and domain actions, and new app show a summary only | Run the same command in Terminal (for example `supabase projects list`) |
 | Buttons cannot be clicked | Another task is running | Answer the question in Terminal. Stop long-running tasks such as button 32 (run functions locally) with `Control + C` in Terminal. The kit stays open and shows a message starting with `중단` (stopped) |
 | "연결을 확인할 수 없습니다" | The kit has quit | Run `시작.command` again |
 
